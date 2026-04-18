@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Quantum Phisher | RianModss</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0f1e, #0a0a0a);
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ffcc;
+        }
+        .container {
+            background: rgba(0,0,0,0.9);
+            border: 2px solid #00ffcc;
+            border-radius: 20px;
+            padding: 30px;
+            width: 550px;
+            box-shadow: 0 0 30px rgba(0,255,204,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #ff3366;
+            text-shadow: 0 0 10px #ff3366;
+            margin-bottom: 10px;
+        }
+        .sub {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 30px;
+            font-size: 12px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #00ffcc;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #111;
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+        button {
+            background: #ff3366;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #cc0044;
+            box-shadow: 0 0 15px #ff3366;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #111;
+            border-radius: 10px;
+            display: none;
+        }
+        .result a {
+            color: #00ffcc;
+            word-break: break-all;
+        }
+        .stats {
+            margin-top: 20px;
+            padding: 10px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        hr {
+            border-color: #00ffcc;
+            margin: 15px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔓 QUANTUM PHISHER v12.0</h1>
+    <div class="sub">© RianModss - Auto Camera + GPS Grabber</div>
+    
+    <label>📷 Nama Kampanye:</label>
+    <input type="text" id="campaign" placeholder="Contoh: Jual MLBB" value="Jual Akun ML">
+    
+    <label>🌐 Domain/Host Lo:</label>
+    <input type="text" id="domain" placeholder="https://username.github.io/phish/" value="">
+    
+    <label>📨 Discord Webhook (opsional):</label>
+    <input type="text" id="webhook" placeholder="https://discord.com/api/webhooks/...">
+    
+    <label>🤖 Telegram Bot (opsional):</label>
+    <input type="text" id="telegram" placeholder="bot_token:chat_id">
+    
+    <button onclick="generateLink()">⚡ GENERATE PHISHING LINK ⚡</button>
+    
+    <div class="result" id="result">
+        <strong>🔗 LINK PHISHING:</strong><br>
+        <a href="#" id="phishLink" target="_blank"></a><br><br>
+        <button onclick="copyLink()">📋 COPY LINK</button>
+    </div>
+    
+    <div class="stats">
+        <strong>📊 STATS:</strong><br>
+        Total Victim: <span id="victimCount">0</span><br>
+        <button onclick="clearStats()" style="background:#333; margin-top:5px;">🗑️ Reset Stat</button>
+    </div>
+    
+    <div class="footer">
+        Copyright © RianModss | Quantum V12.0
+    </div>
+</div>
+
+<script>
+    // Load victim count from local storage
+    function loadStats() {
+        let count = localStorage.getItem('quantumVictimCount') || 0;
+        document.getElementById('victimCount').innerText = count;
+    }
+    
+    function clearStats() {
+        localStorage.setItem('quantumVictimCount', 0);
+        loadStats();
+        alert('Stats direset bos!');
+    }
+    
+    function generateLink() {
+        let campaign = document.getElementById('campaign').value;
+        let domain = document.getElementById('domain').value;
+        let webhook = document.getElementById('webhook').value;
+        let telegram = document.getElementById('telegram').value;
+        
+        if(!domain) {
+            alert('Isi domain lu dulu tolol! Contoh: https://namalu.github.io/phish/');
+            return;
+        }
+        
+        // Encode params ke URL fragment biar aman
+        let params = btoa(JSON.stringify({
+            c: campaign,
+            w: webhook,
+            t: telegram
+        }));
+        
+        let phishUrl = domain + 'phish.html#' + params;
+        document.getElementById('phishLink').href = phishUrl;
+        document.getElementById('phishLink').innerText = phishUrl;
+        document.getElementById('result').style.display = 'block';
+    }
+    
+    function copyLink() {
+        let link = document.getElementById('phishLink').innerText;
+        navigator.clipboard.writeText(link);
+        alert('Link udah di-copy bos!');
+    }
+    
+    loadStats();
+</script>
+</body>
+</html>
